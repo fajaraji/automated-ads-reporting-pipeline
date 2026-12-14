@@ -1,6 +1,11 @@
 # Automated Ads Reporting
 
-Bruin pipeline that splits a Kaggle advertising dataset into four channels and builds BigQuery reports for campaign, creative, and channel performance.
+Bruin pipeline that splits a Kaggle advertising dataset into four channels and builds BigQuery reports for campaign, creative and channel performance.
+
+- **What it is:** a batch pipeline. Python downloads one public Kaggle advertising dataset and writes a CSV for each of Google, Meta, TikTok and LinkedIn. A loader puts the files into BigQuery, four SQL staging views standardise the fields, and reporting queries calculate daily campaign, creative and channel metrics. The data is not exported from real ad platforms.
+- **Why it exists:** it grew out of my work presenting campaign results to clients in digital advertising. This repository builds the same kind of daily report from open data. It is a practice project.
+- **See it:** the [Looker Studio report](https://lookerstudio.google.com/reporting/e9ac6c38-c7ab-45b9-af8a-61c94bda8a97) shows the output, and the queries are in [bruin/bruin-pipeline/assets/reports](bruin/bruin-pipeline/assets/reports).
+- **Run it:** you need the Bruin CLI, a Kaggle API key and a BigQuery connection named `gcp-marketing`. Then run `bruin validate .` and `bruin run .` in `bruin/bruin-pipeline`. The pipeline file sets a daily schedule. A scheduled run needs a runner that invokes Bruin, and this repository does not include one. See [Run the pipeline](#run-the-pipeline).
 
 ## Explore the implementation
 
